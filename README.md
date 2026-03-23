@@ -1,5 +1,29 @@
-# Place docker swarm replica in desired worker nodes
-We come accross situation where at times docker service replicas are not placed in desired worker nodes. Today, we will find a solution for this
+# Docker Swarm: Control Replica Placement Across Desired Worker Nodes
+
+If you're using Docker Swarm, you may notice that **multiple replicas of a service are scheduled on the same node**, even when other worker nodes are available.
+
+This becomes a problem when:
+- Services are CPU or memory intensive
+- You need high availability across nodes
+- You want **precise control over where replicas run**
+
+In this guide, we’ll cover:
+- Why Docker Swarm schedules replicas this way
+- How to distribute replicas evenly
+- How to place replicas on **specific desired nodes**
+- A real-world workaround using node availability (for emergency cases)
+
+---
+
+##  Why Docker Swarm Places Multiple Replicas on One Node
+
+Docker Swarm uses a built-in scheduler that considers:
+- Available CPU and memory
+- Node availability
+- Placement constraints (if defined)
+
+If no rules are specified, Swarm may place multiple replicas on the same node if it considers it optimal.
+
 
 ## My current cluster setup
 I have 3 manager nodes and 4 worker nodes. Please see the node lists
