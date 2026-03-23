@@ -17,7 +17,7 @@ rmmu2y5ixs6rr4ie7xkaltatm     dockerdev-worker04.net.example.com    Ready     Ac
 
 Let's say if we have mutliple stacks and one of the service's replica is resource intensive and you need to place it in each worker node then you can use an option `--replicas-max-per-node 1`.
 
-If already the stack/service is in production and you need to minimize the downtime one option is to pause and rescale the worker nodes. For example I have a service named `test-nginx` service which have labels set to woker01,02 and 03. But due to docker node ranking system it is place on these 3 worker node like below. 
+If already the stack/service is in production and you need to minimize the downtime one option is to pause and rescale the worker nodes. For example I have a service named `test-nginx` service which have labels set to woker01,02 and 03. But due to docker node ranking system it is place on these random worker node like below. 
 
 ```bash
 # For example I have an service nginx
@@ -68,5 +68,5 @@ docker node update dockerdev-worker01.net.example.com --availability active
 docker node update dockerdev-worker02.net.example.com --availability active
 ```
 
-
+By pause and scaling method we can place replica on our desired nodes, like all 3 replica in one node, or 2 in one worker node etc, this way we can bypass the docker scheduler ranking system. However, this is not highly recommended, it can be used on emergency cases.
 
